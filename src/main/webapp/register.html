@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>注册 · 校园集市</title>
+  <meta name="description" content="注册校园集市账号，加入校内二手交易，让闲置继续发光。">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <section class="auth-visual" aria-hidden="true">
+      <a class="brand" href="index.html" tabindex="-1">
+        <img class="brand-logo" src="assets/logo.svg" alt="" width="46" height="46">
+        <span class="brand-text"><strong>校园集市</strong><small>CAMPUS MARKET</small></span>
+      </a>
+
+      <div class="auth-copy">
+        <h2>把闲置交给<br><span>需要的同学</span></h2>
+        <p>注册一个校园集市账号，几分钟就能发布第一件闲置。教材、数码、出行、生活好物，都能在这里遇见新主人。</p>
+        <div class="auth-features">
+          <div class="auth-feature">
+            <span class="auth-feature-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+            免费发布，最多 5 张实拍图
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+            </span>
+            账号安全由你自己掌握
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.6 3 7.6 7 10 4-2.4 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            审核通过后公开展示
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-art">
+        <span class="art-ring"></span>
+        <span class="art-dot art-dot-1"></span>
+        <span class="art-dot art-dot-2"></span>
+        <span class="art-dot art-dot-3"></span>
+        <div class="art-card art-card-1"><span>🎒</span><div><b>宿舍好物</b><small>毕业出清</small></div></div>
+        <div class="art-card art-card-2"><span>📖</span><div><b>教材笔记</b><small>学长学姐同款</small></div></div>
+        <div class="art-card art-card-3"><span>🏸</span><div><b>运动装备</b><small>体育课必备</small></div></div>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <a class="auth-back" href="index.html">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          返回首页
+        </a>
+        <h1>创建账号</h1>
+        <p class="auth-sub">加入校园集市，开始你的闲置流转。</p>
+
+        <form id="register-form" novalidate>
+          <div class="field">
+            <label class="form-label" for="register-email">邮箱 <span class="required-mark">*</span></label>
+            <div class="input-icon-wrap">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+              <input class="form-input" id="register-email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="建议使用校园邮箱" required>
+            </div>
+            <p class="field-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="form-label" for="register-nickname">昵称 <span class="required-mark">*</span></label>
+            <div class="input-icon-wrap">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg>
+              <input class="form-input" id="register-nickname" name="nickname" type="text" maxlength="20" autocomplete="nickname" placeholder="2-20 个字符，同学们看到的名字" required>
+            </div>
+            <p class="field-error" hidden></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="form-label" for="register-password">密码 <span class="required-mark">*</span></label>
+              <div class="input-icon-wrap has-trailing">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+                <input class="form-input" id="register-password" name="password" type="password" maxlength="32" autocomplete="new-password" placeholder="8-32 位" required>
+                <button type="button" class="input-trailing password-toggle" data-target="register-password" aria-label="显示密码">显示</button>
+              </div>
+              <p class="field-error" hidden></p>
+            </div>
+            <div class="field">
+              <label class="form-label" for="register-confirm">确认密码 <span class="required-mark">*</span></label>
+              <div class="input-icon-wrap">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+                <input class="form-input" id="register-confirm" name="confirmPassword" type="password" maxlength="32" autocomplete="new-password" placeholder="再输入一次" required>
+              </div>
+              <p class="field-error" hidden></p>
+            </div>
+          </div>
+          <p class="form-hint" style="margin-top:-8px;margin-bottom:16px;">密码需为 8-32 位，且同时包含字母和数字。</p>
+
+          <div class="field">
+            <label class="form-label" for="register-code">邮箱验证码</label>
+            <div class="input-group">
+              <input class="form-input" id="register-code" name="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 位验证码（若平台开启邮箱验证）">
+              <button type="button" class="btn btn-ghost" id="send-code">获取验证码</button>
+            </div>
+            <p class="field-error" hidden></p>
+          </div>
+
+          <p class="form-error" data-form-error role="alert" hidden></p>
+
+          <button id="register-submit" class="btn btn-primary btn-block btn-lg" type="submit">注册并登录</button>
+        </form>
+
+        <p class="auth-tip">已有账号？<a href="login.html">直接登录</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

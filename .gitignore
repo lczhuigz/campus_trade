@@ -1,0 +1,13 @@
+target/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+*.log
+logs/
+.data/
+campus-trade-uploads/
+.tomcat/
+.chrome-*/
+tools/classes/
+.claude/

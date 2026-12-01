@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>发布闲置 · 校园集市</title>
+  <meta name="description" content="在校园集市发布你的闲置物品，最多上传 5 张实拍图，审核通过后即可展示。">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-publish">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header id="site-header" class="site-header" data-active="publish"></header>
+
+  <main id="main">
+    <div class="container section">
+      <div class="page-head">
+        <div>
+          <p class="section-eyebrow">SELL SOMETHING</p>
+          <h1 id="publish-page-title">发布你的闲置</h1>
+          <p class="page-sub" id="publish-page-sub">填写物品信息，审核通过后就会出现在首页。请尽量上传实拍图，描述真实情况。</p>
+        </div>
+        <a class="btn btn-ghost" href="index.html">取消并返回</a>
+      </div>
+
+      <div id="publish-status" class="empty-state" hidden></div>
+
+      <div class="publish-layout" id="publish-layout">
+        <div class="publish-card">
+          <form id="publish-form" novalidate>
+            <fieldset id="publish-fieldset" class="publish-fieldset">
+              <legend class="sr-only">填写闲置物品信息</legend>
+
+              <section class="form-section" aria-labelledby="section-basic">
+                <div class="form-section-head">
+                  <span class="form-step">1</span>
+                  <h2 id="section-basic">基本信息</h2>
+                  <p>标题和描述尽量真实、完整</p>
+                </div>
+
+                <div class="field">
+                  <label class="form-label" for="publish-category">物品分类 <span class="required-mark">*</span></label>
+                  <select class="form-input" id="publish-category" name="categoryId" required>
+                    <option value="">加载分类中…</option>
+                  </select>
+                  <p class="field-error" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label class="form-label" for="publish-item-title">物品标题 <span class="required-mark">*</span></label>
+                  <input class="form-input" id="publish-item-title" name="title" type="text" maxlength="60"
+                         placeholder="如：九成新 iPad 第 9 代 64G 带手写笔" required>
+                  <div class="char-count" id="title-count">0 / 60</div>
+                  <p class="field-error" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label class="form-label" for="publish-description">物品描述 <span class="required-mark">*</span></label>
+                  <textarea class="form-input" id="publish-description" name="description" rows="6" maxlength="2000"
+                            placeholder="介绍入手时间、使用情况、配件、瑕疵等，至少 10 个字。让同学更放心地了解你的物品。" required></textarea>
+                  <div class="char-count" id="description-count">0 / 2000</div>
+                  <p class="field-error" hidden></p>
+                </div>
+              </section>
+
+              <section class="form-section" aria-labelledby="section-price">
+                <div class="form-section-head">
+                  <span class="form-step">2</span>
+                  <h2 id="section-price">价格与成色</h2>
+                  <p>定价合理更容易卖出</p>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label class="form-label" for="publish-price">出售价格（元） <span class="required-mark">*</span></label>
+                    <input class="form-input" id="publish-price" name="price" type="number" min="0.01" max="999999.99" step="0.01" inputmode="decimal" placeholder="如：1280" required>
+                    <p class="field-error" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label class="form-label" for="publish-original-price">原价（元）</label>
+                    <input class="form-input" id="publish-original-price" name="originalPrice" type="number" min="0.01" max="999999.99" step="0.01" inputmode="decimal" placeholder="选填，便于展示折扣">
+                    <p class="field-error" hidden></p>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="form-label" for="publish-condition">成色 <span class="required-mark">*</span></label>
+                  <select class="form-input" id="publish-condition" name="conditionLevel" required>
+                    <option value="">请选择成色</option>
+                    <option value="NEW">全新</option>
+                    <option value="LIKE_NEW">几乎全新</option>
+                    <option value="GOOD">成色良好</option>
+                    <option value="FAIR">正常使用</option>
+                  </select>
+                  <p class="field-error" hidden></p>
+                </div>
+              </section>
+
+              <section class="form-section" aria-labelledby="section-trade">
+                <div class="form-section-head">
+                  <span class="form-step">3</span>
+                  <h2 id="section-trade">交易信息</h2>
+                  <p>方便同学找到你</p>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label class="form-label" for="publish-campus">校区</label>
+                    <input class="form-input" id="publish-campus" name="campus" type="text" maxlength="50" placeholder="如：东校区">
+                    <p class="field-error" hidden></p>
+                  </div>
+                  <div class="field">
+                    <label class="form-label" for="publish-location">交易地点</label>
+                    <input class="form-input" id="publish-location" name="location" type="text" maxlength="100" placeholder="如：图书馆正门口">
+                    <p class="field-error" hidden></p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="form-section" aria-labelledby="section-images">
+                <div class="form-section-head">
+                  <span class="form-step">4</span>
+                  <h2 id="section-images">物品图片</h2>
+                  <p>最多 5 张，第一张作为封面</p>
+                </div>
+
+                <div class="upload-grid" id="upload-grid"></div>
+                <input class="sr-only" id="image-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple aria-label="选择物品图片，最多 5 张">
+                <p class="upload-hint">支持 jpg / png / webp / gif，单张不超过 5MB。清晰实拍图更容易通过审核。</p>
+                <p class="field-error" id="image-error" hidden></p>
+              </section>
+
+              <p class="form-error" data-form-error role="alert" hidden></p>
+
+              <div class="form-actions">
+                <a class="btn btn-ghost" href="index.html" id="publish-cancel">取消</a>
+                <button class="btn btn-primary btn-lg" id="publish-submit" type="submit">发布闲置</button>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+
+        <aside class="publish-side">
+          <div class="side-card is-mint">
+            <h2>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 3 7.6 7 10 4-2.4 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              发布小贴士
+            </h2>
+            <ul>
+              <li>标题写清品牌、型号、成色，方便同学搜索。</li>
+              <li>描述里注明购入时间、使用情况和瑕疵。</li>
+              <li>第一张图片会作为封面展示，建议用实物正面照。</li>
+              <li>价格可以参考同款闲置的成色与市场价。</li>
+            </ul>
+          </div>
+          <div class="side-card">
+            <h2>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.2v.2"/></svg>
+              审核说明
+            </h2>
+            <ul>
+              <li>发布后状态为「待审核」，通过后才会公开展示。</li>
+              <li>请遵守校园规范，不发布违禁、假冒或违规物品。</li>
+              <li>编辑已发布的物品后，需要重新等待审核。</li>
+            </ul>
+          </div>
+          <div class="side-card">
+            <h2>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              交易安全
+            </h2>
+            <p class="form-hint">建议在校内公共区域当面交易，验货后再付款，避免提前转账。</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/publish.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="服饰鞋包">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdf4ff"/><stop offset="1" stop-color="#fae8ff"/>
+    </linearGradient>
+    <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#86198f" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="640" cy="130" r="130" fill="#f5d0fe" opacity="0.55"/>
+  <circle cx="130" cy="470" r="100" fill="#e9d5ff" opacity="0.5"/>
+  <g filter="url(#shadow)" transform="rotate(-7 400 330)">
+    <path d="M175 390 C175 356 205 340 250 340 L330 340 C365 340 385 320 410 296 C430 278 452 274 470 288 L500 312 C530 336 570 350 605 362 C640 374 655 392 652 412 L650 438 C650 452 638 460 622 460 L200 460 C184 460 174 450 174 436 Z"
+          fill="url(#shoe)" stroke="#cbd5e1" stroke-width="3"/>
+    <path d="M180 424 L648 424 L646 444 C645 455 636 462 622 462 L200 462 C184 462 178 452 178 440 Z" fill="#0f766e"/>
+    <path d="M180 424 L648 424" stroke="#115e59" stroke-width="3"/>
+    <path d="M345 340 C375 360 405 376 450 388" fill="none" stroke="#94a3b8" stroke-width="4"/>
+    <g stroke="#94a3b8" stroke-width="5" stroke-linecap="round">
+      <path d="M380 342 L410 366"/>
+      <path d="M400 332 L430 356"/>
+      <path d="M420 322 L450 346"/>
+      <path d="M440 314 L470 338"/>
+    </g>
+    <path d="M505 320 C540 340 575 352 605 362" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(610 430) rotate(12)">
+    <rect width="90" height="70" rx="10" fill="none" stroke="#a21caf" stroke-width="4" opacity="0.5"/>
+    <path d="M20 0 L20 -28 M70 0 L70 -28" stroke="#a21caf" stroke-width="4" opacity="0.5"/>
+  </g>
+</svg>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校园集市 · 校园二手交易平台</title>
+  <meta name="description" content="校园集市 CAMPUS MARKET，校内二手闲置交易平台。教材、数码、自行车、生活好物，当面交易更安心。">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-home">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header id="site-header" class="site-header" data-active="home"></header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">CAMPUS MARKET · 校园闲置流转</p>
+          <h1 class="hero-title">让闲置在校园里<br><span>继续发光</span></h1>
+          <p class="hero-sub">教材、数码、单车、生活好物——把用不上的交给需要的同学。校内当面交易，价格实在，同学之间更放心。</p>
+
+          <form id="hero-search-form" class="hero-search" role="search" aria-label="搜索校园闲置">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+            <label class="sr-only" for="hero-keyword">搜索物品关键词</label>
+            <input id="hero-keyword" name="keyword" type="search" maxlength="50" autocomplete="off" placeholder="搜索教材、耳机、自行车、行李箱…">
+            <button type="submit" class="btn btn-primary">搜索</button>
+          </form>
+
+          <div class="hero-tags">
+            <span>大家在找：</span>
+            <button type="button" data-quick-keyword="教材">教材</button>
+            <button type="button" data-quick-keyword="自行车">自行车</button>
+            <button type="button" data-quick-keyword="耳机">耳机</button>
+            <button type="button" data-quick-keyword="台灯">台灯</button>
+          </div>
+
+          <div class="hero-stats" aria-label="平台统计">
+            <div class="hero-stat">
+              <strong data-stat="items">—</strong>
+              <span>件闲置在售</span>
+            </div>
+            <div class="hero-stat">
+              <strong data-stat="categories">—</strong>
+              <span>个好物分类</span>
+            </div>
+            <div class="hero-stat">
+              <strong>当面</strong>
+              <span>校内安心交易</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase" aria-hidden="true">
+          <div class="showcase-card showcase-card-1">
+            <span class="showcase-emoji">📚</span>
+            <div><b>高数教材 七版</b><small>¥25 · 九成新</small></div>
+          </div>
+          <div class="showcase-card showcase-card-2">
+            <span class="showcase-emoji">💻</span>
+            <div><b>iPad 9 带手写笔</b><small>¥1350 · 成色良好</small></div>
+          </div>
+          <div class="showcase-card showcase-card-3">
+            <span class="showcase-emoji">🚲</span>
+            <div><b>捷安特山地车</b><small>¥680 · 毕业出</small></div>
+          </div>
+          <span class="showcase-bubble showcase-bubble-1">✓ 校内面交</span>
+          <span class="showcase-bubble showcase-bubble-2">同学都在用</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="container category-section" aria-labelledby="category-title">
+      <h2 id="category-title" class="sr-only">按分类浏览</h2>
+      <div id="category-bar" class="category-bar" aria-live="polite"></div>
+    </section>
+
+    <section class="container section" id="results-section" aria-labelledby="results-title">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">发现好物</p>
+          <h2 id="results-title" class="section-title">校园闲置精选</h2>
+        </div>
+        <p id="result-count" class="result-count">正在加载闲置…</p>
+      </div>
+
+      <form id="filter-form" class="filter-panel" aria-label="筛选闲置">
+        <div class="filter-grid">
+          <div class="field">
+            <label class="form-label" for="filter-min-price">最低价格</label>
+            <input class="form-input" id="filter-min-price" name="minPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="¥ 不限">
+          </div>
+          <div class="field">
+            <label class="form-label" for="filter-max-price">最高价格</label>
+            <input class="form-input" id="filter-max-price" name="maxPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="¥ 不限">
+          </div>
+          <div class="field">
+            <label class="form-label" for="filter-condition">成色</label>
+            <select class="form-input" id="filter-condition" name="condition">
+              <option value="">全部成色</option>
+              <option value="NEW">全新</option>
+              <option value="LIKE_NEW">几乎全新</option>
+              <option value="GOOD">成色良好</option>
+              <option value="FAIR">正常使用</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="form-label" for="filter-campus">校区</label>
+            <input class="form-input" id="filter-campus" name="campus" type="text" maxlength="50" placeholder="如：东校区">
+          </div>
+          <div class="field">
+            <label class="form-label" for="filter-sort">排序</label>
+            <select class="form-input" id="filter-sort" name="sort">
+              <option value="latest">最新发布</option>
+              <option value="price_asc">价格从低到高</option>
+              <option value="price_desc">价格从高到低</option>
+              <option value="popular">人气优先</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button type="button" id="filter-reset" class="btn btn-ghost btn-sm">重置筛选</button>
+          <button type="submit" class="btn btn-primary btn-sm">应用筛选</button>
+        </div>
+      </form>
+
+      <div id="item-grid" class="item-grid" aria-live="polite"></div>
+      <nav id="pagination" class="pagination" aria-label="闲置列表分页"></nav>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

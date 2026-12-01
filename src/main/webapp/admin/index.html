@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>数据概览 · 校园集市管理后台</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#admin-content">跳到主要内容</a>
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="管理后台侧边栏">
+      <div class="admin-brand">
+        <img class="admin-brand-logo" src="../assets/logo.svg" alt="" width="38" height="38">
+        <div class="admin-brand-text">
+          <strong>校园集市</strong>
+          <small>管理后台 · ADMIN</small>
+        </div>
+      </div>
+
+      <nav class="admin-nav" aria-label="后台功能导航">
+        <p class="admin-nav-label">运营面板</p>
+        <a class="admin-nav-link is-active" href="#dashboard" data-section="dashboard" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+          <span>数据概览</span>
+        </a>
+        <a class="admin-nav-link" href="#items" data-section="items">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>
+          <span>物品管理</span>
+        </a>
+        <a class="admin-nav-link" href="#users" data-section="users">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.9-3 3.2-4.6 6.5-4.6s5.6 1.6 6.5 4.6"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18 15.7c2 .7 3.2 2.1 3.7 4.3"/></svg>
+          <span>用户管理</span>
+        </a>
+        <a class="admin-nav-link" href="#categories" data-section="categories">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13 13 20 4 11V4h7l9 9Z"/><circle cx="8" cy="8" r="1.4"/></svg>
+          <span>分类管理</span>
+        </a>
+        <a class="admin-nav-link" href="#logs" data-section="logs">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.1M3.5 12h.1M3.5 18h.1"/></svg>
+          <span>操作日志</span>
+        </a>
+      </nav>
+
+      <div class="admin-sidebar-foot">
+        <a class="admin-side-link" href="../index.html">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          <span>返回用户端</span>
+        </a>
+        <button type="button" class="admin-side-link" id="admin-logout">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H5v14h5M14 8l4 4-4 4M9 12h9"/></svg>
+          <span>退出登录</span>
+        </button>
+        <div class="admin-user" id="admin-user">
+          <span class="skeleton" style="width:32px;height:32px;border-radius:50%"></span>
+          <div class="admin-user-info">
+            <span class="skeleton skeleton-line w-80" style="margin:0 0 5px"></span>
+            <span class="skeleton skeleton-line w-60" style="margin:0"></span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="admin-backdrop" id="admin-backdrop" hidden></div>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button type="button" class="admin-menu-toggle" id="admin-menu-toggle" aria-label="打开后台导航" aria-controls="admin-sidebar" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="admin-breadcrumb" aria-label="面包屑导航">
+          <span>管理后台</span>
+          <span class="sep">/</span>
+          <strong id="admin-page-title">数据概览</strong>
+        </div>
+        <div class="admin-topbar-actions">
+          <a class="btn btn-ghost btn-sm" href="../index.html">用户端首页</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="admin-refresh">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14 4l2-2"/><path d="M20 20v-5h-5"/></svg>
+            刷新
+          </button>
+          <div class="admin-topbar-user" id="admin-topbar-user">
+            <span class="skeleton" style="width:32px;height:32px;border-radius:50%"></span>
+          </div>
+        </div>
+      </header>
+
+      <main class="admin-content" id="admin-content">
+        <!-- 数据概览 -->
+        <section class="admin-section is-active" id="section-dashboard" aria-labelledby="dashboard-title">
+          <div class="admin-section-head">
+            <div>
+              <h1 id="dashboard-title">数据概览</h1>
+              <p>校园集市的运营数据、近 7 天趋势与最新管理记录。</p>
+            </div>
+          </div>
+
+          <div id="stat-grid" class="stat-grid" aria-live="polite"></div>
+
+          <div class="dashboard-grid">
+            <article class="chart-card chart-card-wide">
+              <div class="chart-head">
+                <h2>近 7 天新增趋势</h2>
+                <div class="chart-legend">
+                  <span class="legend-item"><span class="legend-dot legend-dot-items"></span>新增物品</span>
+                  <span class="legend-item"><span class="legend-dot legend-dot-users"></span>新增用户</span>
+                </div>
+              </div>
+              <div class="chart-body">
+                <div id="trend-chart" class="bar-chart" role="img" aria-label="近 7 天新增物品与新增用户柱状图"></div>
+              </div>
+            </article>
+
+            <article class="chart-card">
+              <div class="chart-head">
+                <h2>分类占比</h2>
+                <span class="chart-note">按在售物品统计</span>
+              </div>
+              <div id="category-chart" class="cat-list" aria-live="polite"></div>
+            </article>
+
+            <article class="chart-card">
+              <div class="chart-head">
+                <h2>最新操作日志</h2>
+                <button type="button" class="btn btn-ghost btn-sm" id="goto-logs">查看全部</button>
+              </div>
+              <div id="recent-logs" class="log-list" aria-live="polite"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 物品管理 -->
+        <section class="admin-section" id="section-items" aria-labelledby="items-title" hidden>
+          <div class="admin-section-head">
+            <div>
+              <h1 id="items-title">物品管理</h1>
+              <p>审核用户发布的闲置，处理上下架与违规内容。</p>
+            </div>
+          </div>
+
+          <form id="items-filter" class="admin-filters" novalidate>
+            <div class="field">
+              <label class="form-label" for="items-keyword">关键词</label>
+              <input class="form-input" id="items-keyword" type="search" maxlength="50" placeholder="搜索标题或描述">
+            </div>
+            <div class="field">
+              <label class="form-label" for="items-audit">审核状态</label>
+              <select class="form-input" id="items-audit">
+                <option value="">全部审核状态</option>
+                <option value="PENDING">待审核</option>
+                <option value="APPROVED">已通过</option>
+                <option value="REJECTED">已驳回</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="form-label" for="items-status">物品状态</label>
+              <select class="form-input" id="items-status">
+                <option value="">全部物品状态</option>
+                <option value="ON_SALE">在售</option>
+                <option value="SOLD">已售出</option>
+                <option value="OFF_SHELF">已下架</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="form-label" for="items-category">分类</label>
+              <select class="form-input" id="items-category">
+                <option value="">全部分类</option>
+              </select>
+            </div>
+            <div class="filter-buttons">
+              <button type="button" class="btn btn-ghost" id="items-reset">重置</button>
+              <button type="submit" class="btn btn-primary">筛选</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <caption class="sr-only">物品管理列表</caption>
+              <thead>
+                <tr>
+                  <th scope="col">封面</th>
+                  <th scope="col">标题 / 分类</th>
+                  <th scope="col">卖家</th>
+                  <th scope="col">价格</th>
+                  <th scope="col">状态</th>
+                  <th scope="col">审核</th>
+                  <th scope="col">发布时间</th>
+                  <th scope="col">操作</th>
+                </tr>
+              </thead>
+              <tbody id="items-tbody"></tbody>
+            </table>
+          </div>
+          <div class="table-foot">
+            <p class="table-count" id="items-count"></p>
+            <div id="items-pagination" class="pagination"></div>
+          </div>
+        </section>
+
+        <!-- 用户管理 -->
+        <section class="admin-section" id="section-users" aria-labelledby="users-title" hidden>
+          <div class="admin-section-head">
+            <div>
+              <h1 id="users-title">用户管理</h1>
+              <p>查看用户信息，处理账号启用 / 禁用、角色与密码重置。</p>
+            </div>
+          </div>
+
+          <form id="users-filter" class="admin-filters" novalidate>
+            <div class="field">
+              <label class="form-label" for="users-keyword">关键词</label>
+              <input class="form-input" id="users-keyword" type="search" maxlength="50" placeholder="搜索昵称或邮箱">
+            </div>
+            <div class="field">
+              <label class="form-label" for="users-status">账号状态</label>
+              <select class="form-input" id="users-status">
+                <option value="">全部状态</option>
+                <option value="ACTIVE">正常</option>
+                <option value="DISABLED">已禁用</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="form-label" for="users-role">角色</label>
+              <select class="form-input" id="users-role">
+                <option value="">全部角色</option>
+                <option value="USER">普通用户</option>
+                <option value="ADMIN">管理员</option>
+              </select>
+            </div>
+            <div class="filter-buttons">
+              <button type="button" class="btn btn-ghost" id="users-reset">重置</button>
+              <button type="submit" class="btn btn-primary">筛选</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <caption class="sr-only">用户管理列表</caption>
+              <thead>
+                <tr>
+                  <th scope="col">用户</th>
+                  <th scope="col">邮箱</th>
+                  <th scope="col">角色</th>
+                  <th scope="col">状态</th>
+                  <th scope="col">校区 / 手机</th>
+                  <th scope="col">注册时间</th>
+                  <th scope="col">操作</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody"></tbody>
+            </table>
+          </div>
+          <div class="table-foot">
+            <p class="table-count" id="users-count"></p>
+            <div id="users-pagination" class="pagination"></div>
+          </div>
+        </section>
+
+        <!-- 分类管理 -->
+        <section class="admin-section" id="section-categories" aria-labelledby="categories-title" hidden>
+          <div class="admin-section-head">
+            <div>
+              <h1 id="categories-title">分类管理</h1>
+              <p>维护物品分类与排序；分类下仍有物品时不能删除。</p>
+            </div>
+            <div class="section-actions">
+              <button type="button" class="btn btn-primary" id="category-add">新增分类</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <caption class="sr-only">分类管理列表</caption>
+              <thead>
+                <tr>
+                  <th scope="col">图标</th>
+                  <th scope="col">分类名称</th>
+                  <th scope="col">排序</th>
+                  <th scope="col">状态</th>
+                  <th scope="col">物品数</th>
+                  <th scope="col">创建时间</th>
+                  <th scope="col">操作</th>
+                </tr>
+              </thead>
+              <tbody id="categories-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 操作日志 -->
+        <section class="admin-section" id="section-logs" aria-labelledby="logs-title" hidden>
+          <div class="admin-section-head">
+            <div>
+              <h1 id="logs-title">操作日志</h1>
+              <p>管理员审核、上下架、用户与分类操作的完整记录。</p>
+            </div>
+          </div>
+
+          <form id="logs-filter" class="admin-filters" novalidate>
+            <div class="field">
+              <label class="form-label" for="logs-action">操作类型</label>
+              <select class="form-input" id="logs-action">
+                <option value="">全部操作</option>
+                <option value="ITEM_AUDIT">物品审核</option>
+                <option value="ITEM_STATUS">物品状态</option>
+                <option value="ITEM_DELETE">删除物品</option>
+                <option value="ITEM_UPDATE">编辑物品</option>
+                <option value="USER_STATUS">用户状态</option>
+                <option value="USER_ROLE">用户角色</option>
+                <option value="USER_PASSWORD">重置密码</option>
+                <option value="CATEGORY_CREATE">新增分类</option>
+                <option value="CATEGORY_UPDATE">修改分类</option>
+                <option value="CATEGORY_DELETE">删除分类</option>
+              </select>
+            </div>
+            <div class="filter-buttons">
+              <button type="button" class="btn btn-ghost" id="logs-reset">重置</button>
+              <button type="submit" class="btn btn-primary">筛选</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <caption class="sr-only">操作日志列表</caption>
+              <thead>
+                <tr>
+                  <th scope="col">时间</th>
+                  <th scope="col">操作</th>
+                  <th scope="col">详情</th>
+                  <th scope="col">操作人</th>
+                  <th scope="col">目标</th>
+                  <th scope="col">IP</th>
+                </tr>
+              </thead>
+              <tbody id="logs-tbody"></tbody>
+            </table>
+          </div>
+          <div class="table-foot">
+            <div id="logs-pagination" class="pagination"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

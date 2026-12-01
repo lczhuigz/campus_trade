@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="自行车">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ecfdf5"/><stop offset="1" stop-color="#d1fae5"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#065f46" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="650" cy="130" r="150" fill="#a7f3d0" opacity="0.5"/>
+  <circle cx="120" cy="480" r="100" fill="#6ee7b7" opacity="0.35"/>
+  <g filter="url(#shadow)" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="245" cy="410" r="105" fill="none" stroke="#0f172a" stroke-width="14"/>
+    <circle cx="555" cy="410" r="105" fill="none" stroke="#0f172a" stroke-width="14"/>
+    <circle cx="245" cy="410" r="14" fill="#0f766e"/>
+    <circle cx="555" cy="410" r="14" fill="#0f766e"/>
+    <path d="M245 410 L355 250 L455 410 L245 410 M355 250 L520 250 M455 410 L520 250" fill="none" stroke="#0f766e" stroke-width="16"/>
+    <path d="M355 250 L340 205 M320 200 L365 200" fill="none" stroke="#0f172a" stroke-width="14"/>
+    <path d="M520 250 L545 205 M520 205 L575 205" fill="none" stroke="#0f172a" stroke-width="14"/>
+    <path d="M555 410 L585 335 L640 335" fill="none" stroke="#0f172a" stroke-width="12"/>
+    <path d="M245 410 L290 330 L360 330" fill="none" stroke="#0f172a" stroke-width="10"/>
+  </g>
+  <g transform="translate(600 140)">
+    <circle cx="0" cy="0" r="44" fill="#f59e0b"/>
+    <path d="M-10 -24 L10 -24 L6 6 L-6 6 Z" fill="#fff7ed"/>
+  </g>
+</svg>

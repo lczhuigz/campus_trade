@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="生活用品">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffbeb"/><stop offset="1" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f8fafc"/><stop offset="0.55" stop-color="#e2e8f0"/><stop offset="1" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#92400e" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="150" cy="130" r="110" fill="#fde68a" opacity="0.6"/>
+  <circle cx="670" cy="500" r="140" fill="#fcd34d" opacity="0.35"/>
+  <g filter="url(#shadow)">
+    <rect x="285" y="95" width="230" height="410" rx="28" fill="url(#body)" stroke="#94a3b8" stroke-width="3"/>
+    <path d="M285 235 L515 235" stroke="#94a3b8" stroke-width="4"/>
+    <rect x="300" y="112" width="200" height="106" rx="16" fill="#334155"/>
+    <rect x="320" y="132" width="70" height="10" rx="5" fill="#94a3b8"/>
+    <rect x="320" y="152" width="120" height="8" rx="4" fill="#64748b"/>
+    <rect x="500" y="270" width="12" height="80" rx="6" fill="#64748b"/>
+    <rect x="500" y="380" width="12" height="60" rx="6" fill="#64748b"/>
+    <rect x="300" y="258" width="42" height="42" rx="10" fill="#0f766e" opacity="0.9"/>
+    <path d="M309 279 L320 290 L336 268" fill="none" stroke="#ecfdf5" stroke-width="5" stroke-linecap="round"/>
+    <rect x="360" y="268" width="70" height="12" rx="6" fill="#cbd5e1"/>
+  </g>
+  <g transform="translate(560 150)">
+    <rect width="90" height="120" rx="14" fill="#0f766e"/>
+    <rect x="14" y="16" width="62" height="64" rx="8" fill="#ccfbf1"/>
+    <circle cx="45" cy="98" r="8" fill="#f59e0b"/>
+  </g>
+</svg>

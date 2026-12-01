@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>物品详情 · 校园集市</title>
+  <meta name="description" content="查看校园集市物品详情，了解成色、价格、校区与交易地点。">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-item">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header id="site-header" class="site-header" data-active=""></header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="index.html">首页</a>
+        <span class="sep">/</span>
+        <span id="crumb-category">物品详情</span>
+      </nav>
+      <div id="item-detail" class="detail-wrap" aria-live="polite"></div>
+    </div>
+
+    <section id="related-section" class="container section related-section" aria-labelledby="related-title" hidden>
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">更多选择</p>
+          <h2 id="related-title" class="section-title">同类好物</h2>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="index.html">浏览全部闲置</a>
+      </div>
+      <div id="related-grid" class="item-grid"></div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/item.js"></script>
+</body>
+</html>

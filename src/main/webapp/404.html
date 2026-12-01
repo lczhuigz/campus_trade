@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页面走丢了 · 校园集市</title>
+  <meta name="robots" content="noindex">
+  <style>
+    :root {
+      --brand: #0f766e;
+      --brand-strong: #115e59;
+      --mint: #ccfbf1;
+      --mint-soft: #ecfdf5;
+      --accent: #f59e0b;
+      --ink: #0f172a;
+      --ink-2: #475569;
+      --line: #e2e8f0;
+      --font: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      background:
+        radial-gradient(900px 480px at 85% -10%, rgba(153, 246, 228, 0.5), transparent 62%),
+        linear-gradient(160deg, #ecfdf5 0%, #f6f8f7 58%, #f0fdfa 100%);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      padding: 40px 36px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 30px 70px -34px rgba(15, 23, 42, 0.36);
+      text-align: center;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -90px;
+      right: -70px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand svg { width: 44px; height: 44px; border-radius: 13px; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; text-align: left; }
+    .brand-text strong { font-size: 17px; font-weight: 800; letter-spacing: 0.02em; }
+    .brand-text small { margin-top: 2px; color: #94a3b8; font-size: 9px; font-weight: 700; letter-spacing: 0.18em; }
+    .code {
+      color: var(--brand);
+      font-size: 84px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    .code span { color: var(--accent); }
+    h1 { margin: 14px 0 8px; font-size: 24px; font-weight: 800; letter-spacing: -0.01em; }
+    p { margin: 0 auto; max-width: 380px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 24px;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-strong); color: #fff; }
+    .btn-ghost { border-color: var(--line); background: #fff; color: var(--ink); }
+    .btn-ghost:hover { border-color: #99f6e4; background: var(--mint-soft); color: var(--brand-strong); }
+    .foot { margin-top: 24px; color: #94a3b8; font-size: 12px; }
+    :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    @media (max-width: 480px) {
+      .card { padding: 32px 22px; }
+      .code { font-size: 68px; }
+      h1 { font-size: 21px; }
+      .actions { flex-direction: column; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <a class="brand" href="index.html" id="brand-home" aria-label="校园集市 · 返回首页">
+      <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id="errLogo" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#14b8a6"/>
+            <stop offset="0.55" stop-color="#0f766e"/>
+            <stop offset="1" stop-color="#115e59"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#errLogo)"/>
+        <path d="M16 30.5 32 17l16 13.5" fill="none" stroke="#ecfdf5" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21 30.5V47h22V30.5" fill="none" stroke="#ecfdf5" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M27 47V37.5h10V47" fill="none" stroke="#ccfbf1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="45" cy="21" r="5" fill="#f59e0b"/>
+      </svg>
+      <span class="brand-text"><strong>校园集市</strong><small>CAMPUS MARKET</small></span>
+    </a>
+
+    <div class="code" aria-hidden="true">4<span>0</span>4</div>
+    <h1>这个页面走丢了</h1>
+    <p>你访问的页面可能已被删除、下架，或者链接输入有误。别担心，校园里的好物还在等你。</p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="index.html" id="home-link">返回首页</a>
+      <a class="btn btn-ghost" href="index.html" id="shop-link">去逛逛闲置</a>
+    </div>
+    <p class="foot">校园集市 · CAMPUS MARKET · 让闲置继续发光</p>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      var path = window.location.pathname || '/';
+      var segments = path.replace(/\/+$/, '').split('/').filter(Boolean);
+      var candidates = [];
+      for (var i = segments.length; i >= 0; i -= 1) {
+        candidates.push('/' + segments.slice(0, i).join('/'));
+      }
+      candidates = candidates.map(function (value) { return value === '/' ? '' : value; });
+
+      function applyContext(context) {
+        var base = context || '';
+        var home = base + '/index.html';
+        document.getElementById('home-link').href = home;
+        document.getElementById('shop-link').href = home;
+        document.getElementById('brand-home').href = home;
+      }
+
+      // 先用启发式结果兜底：去掉最后一段后作为上下文
+      var fallback = candidates[1] !== undefined ? candidates[1] : '';
+      applyContext(fallback);
+
+      // 再逐个探测 assets 路径，找到真实的 WAR 上下文
+      (function probe(index) {
+        if (index >= candidates.length) {
+          return;
+        }
+        var context = candidates[index];
+        window.fetch(context + '/assets/logo.svg', { method: 'HEAD' }).then(function (response) {
+          if (response && response.ok) {
+            applyContext(context);
+          } else {
+            probe(index + 1);
+          }
+        }).catch(function () {
+          probe(index + 1);
+        });
+      })(0);
+    })();
+  </script>
+</body>
+</html>

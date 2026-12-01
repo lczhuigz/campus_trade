@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登录 · 校园集市</title>
+  <meta name="description" content="登录校园集市，发布闲置、收藏好物，与同学当面交易。">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <section class="auth-visual" aria-hidden="true">
+      <a class="brand" href="index.html" tabindex="-1">
+        <img class="brand-logo" src="assets/logo.svg" alt="" width="46" height="46">
+        <span class="brand-text"><strong>校园集市</strong><small>CAMPUS MARKET</small></span>
+      </a>
+
+      <div class="auth-copy">
+        <h2>闲置不闲置，<br>让好物遇见<span>对的同学</span></h2>
+        <p>教材、数码、单车、生活用品，都可以在校园里找到新主人。校内当面交易，价格实在，也更安心。</p>
+        <div class="auth-features">
+          <div class="auth-feature">
+            <span class="auth-feature-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+            </span>
+            校内同学之间的真实二手交易
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.6 3 7.6 7 10 4-2.4 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            管理员审核，交易信息更可信
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            </span>
+            校区、交易地点一目了然
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-art">
+        <span class="art-ring"></span>
+        <span class="art-dot art-dot-1"></span>
+        <span class="art-dot art-dot-2"></span>
+        <span class="art-dot art-dot-3"></span>
+        <div class="art-card art-card-1"><span>📚</span><div><b>教材低至 5 折</b><small>学长学姐的笔记</small></div></div>
+        <div class="art-card art-card-2"><span>🚲</span><div><b>毕业季好车</b><small>当面看车更放心</small></div></div>
+        <div class="art-card art-card-3"><span>💻</span><div><b>数码验机</b><small>校内面交可验货</small></div></div>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <a class="auth-back" href="index.html">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          返回首页
+        </a>
+        <h1>欢迎回来</h1>
+        <p class="auth-sub">登录后即可发布闲置、收藏心仪好物。</p>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label class="form-label" for="login-email">邮箱</label>
+            <div class="input-icon-wrap">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+              <input class="form-input" id="login-email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="请输入校园邮箱" required>
+            </div>
+            <p class="field-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="form-label" for="login-password">密码</label>
+            <div class="input-icon-wrap has-trailing">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+              <input class="form-input" id="login-password" name="password" type="password" maxlength="32" autocomplete="current-password" placeholder="请输入登录密码" required>
+              <button type="button" class="input-trailing password-toggle" data-target="login-password" aria-label="显示密码">显示</button>
+            </div>
+            <p class="field-error" hidden></p>
+          </div>
+
+          <p class="form-error" data-form-error role="alert" hidden></p>
+
+          <button id="login-submit" class="btn btn-primary btn-block btn-lg" type="submit">登录</button>
+        </form>
+
+        <div class="auth-divider">演示账号（本地环境）</div>
+        <div class="demo-box">
+          <p class="demo-box-title">点击即可填入账号</p>
+          <button type="button" class="demo-account" data-demo-email="lin@campus.local" data-demo-password="123456">
+            <span>普通用户 <code>lin@campus.local</code></span>
+            <span class="demo-fill">填入</span>
+          </button>
+          <button type="button" class="demo-account" data-demo-email="admin@campus.local" data-demo-password="Admin@123456">
+            <span>管理员 <code>admin@campus.local</code></span>
+            <span class="demo-fill">填入</span>
+          </button>
+        </div>
+        <p class="auth-tip">还没有账号？<a href="register.html">免费注册</a> · 忘记密码请联系平台管理员</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

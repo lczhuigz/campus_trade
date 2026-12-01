@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="图书教材">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0fdfa"/><stop offset="1" stop-color="#ccfbf1"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#0f766e" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="655" cy="115" r="150" fill="#99f6e4" opacity="0.45"/>
+  <circle cx="120" cy="500" r="110" fill="#a7f3d0" opacity="0.4"/>
+  <g filter="url(#shadow)">
+    <path d="M400 300 C330 262 250 258 205 272 L205 452 C252 438 332 442 400 478 Z" fill="url(#page)" stroke="#cbd5e1" stroke-width="3"/>
+    <path d="M400 300 C470 262 550 258 595 272 L595 452 C548 438 468 442 400 478 Z" fill="url(#page)" stroke="#cbd5e1" stroke-width="3"/>
+    <path d="M400 300 L400 478" stroke="#94a3b8" stroke-width="4"/>
+    <g stroke="#cbd5e1" stroke-width="5" stroke-linecap="round">
+      <path d="M240 312 C300 300 350 302 380 316"/>
+      <path d="M240 345 C300 333 350 335 380 349"/>
+      <path d="M240 378 C300 366 350 368 380 382"/>
+      <path d="M240 411 C300 399 350 401 380 415"/>
+      <path d="M420 316 C450 302 500 300 560 312"/>
+      <path d="M420 349 C450 335 500 333 560 345"/>
+      <path d="M420 382 C450 368 500 366 560 378"/>
+    </g>
+  </g>
+  <g transform="translate(560 452) rotate(-12)">
+    <rect width="120" height="34" rx="8" fill="#f59e0b"/>
+    <rect x="0" y="10" width="14" height="24" rx="4" fill="#d97706"/>
+  </g>
+  <g transform="translate(150 430) rotate(8)">
+    <rect width="105" height="30" rx="8" fill="#0f766e"/>
+    <rect x="0" y="8" width="12" height="22" rx="4" fill="#115e59"/>
+  </g>
+</svg>
