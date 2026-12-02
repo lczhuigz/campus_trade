@@ -6,6 +6,9 @@ target/
 *.log
 logs/
 .data/
+# 上传目录：可指到项目内的 data/uploads（见 docs/04 §10.3），不要提交用户图片
+data/
+uploads/
 campus-trade-uploads/
 .tomcat/
 .chrome-*/

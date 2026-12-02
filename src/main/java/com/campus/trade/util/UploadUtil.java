@@ -17,7 +17,7 @@ public final class UploadUtil {
 
     public static Path root() {
         String dir = AppConfig.get("app.upload.dir",
-                System.getProperty("java.io.tmpdir") + "/campus-trade-uploads");
+                System.getProperty("user.home") + "/campus-trade-uploads");
         return Path.of(dir).toAbsolutePath().normalize();
     }
 

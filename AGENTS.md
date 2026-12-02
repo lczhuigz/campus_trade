@@ -22,7 +22,7 @@
 6. **认证**：JWT 放在 `Authorization: Bearer`；不要改成 Cookie/Session，否则前端与 CORS 都要重做。
 7. **数据库改动**：必须同时更新 `sql/01_schema.sql`、`src/test/resources/schema-h2.sql`、`docs/02-数据库设计.md`，以及相关 DAO/测试。
 8. **H2 兼容**：测试与本地演示使用 H2 的 MySQL 模式，SQL 不要用 MySQL 专有函数（如 `DATE_SUB`、`IFNULL`）除非 H2 也支持；日期补全放在 Java 层。
-9. **上传目录**：在 Web 应用之外（默认 `${catalina.base}/campus-trade-uploads`），不要把用户上传文件写进 `src/main/webapp`。
+9. **上传目录**：在 Web 应用之外（默认 `${user.home}/campus-trade-uploads`，可用 `APP_UPLOAD_DIR` 覆盖），不要把用户上传文件写进 `src/main/webapp`。**不要**改回 `${catalina.base}`：IDEA 运行与独立 Tomcat 的 `catalina.base` 不同，会让已上传图片 404。
 10. **Tomcat 版本**：本项目是 `jakarta.servlet`（Tomcat 10.1+/11），**不能**部署到 Tomcat 9（`javax.servlet`）。
 
 ---
@@ -96,7 +96,7 @@ DB_URL="jdbc:h2:mem:campus_trade;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=
 DB_USERNAME=sa
 DB_PASSWORD=
 APP_BOOTSTRAP_DEMO_DATA=true
-APP_UPLOAD_DIR=/绝对路径/.tomcat/uploads
+APP_UPLOAD_DIR=$HOME/campus-trade-uploads
 DB_POOL_INITIAL_SIZE=1
 DB_POOL_MIN_IDLE=1
 
@@ -233,7 +233,7 @@ mvn -DskipTests package
 | 启动报 `ClassNotFoundException: jakarta.servlet...` | 用了 Tomcat 9；换 Tomcat 10.1+/11 |
 | 启动报数据库连接失败 | MySQL 未启动、库未建、账号密码错；看 Tomcat 日志 |
 | 页面 404 / 接口路径多一层 | WAR 上下文是 `/campus-trade`；前端用 `APP_CTX` 自动拼接，不要写死 `/api` |
-| 上传成功但图片 404 | `app.upload.dir` 指向的目录不存在或无权限；`FileServlet` 只服务该目录 |
+| 上传成功但图片 404 | 先看启动日志 `上传目录:` 打印的路径，确认 `app.upload.dir` 指向的目录存在、可写且与上传时一致；`FileServlet` 只服务该目录。换启动方式（IDEA ↔ 独立 Tomcat）、换电脑或清理 Tomcat 基目录都会换掉目录，历史图片会变成 404，迁移步骤见 `docs/04-部署与测试.md` §10 |
 | 中文乱码 | 确认 `EncodingFilter` 生效、数据库/表 `utf8mb4`、响应 `charset=UTF-8` |
 | H2 测试报表不存在 | `schema-h2.sql` 未同步新增表/字段 |
 | `mvn` 下载依赖失败 | 网络/镜像问题；本项目依赖已缓存在本机 `.m2` 时可加 `-o` 离线构建 |
