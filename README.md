@@ -251,4 +251,4 @@ mvn test
 
 ## 📄 License
 
-本项目仅用于学习与课程实践，可自由修改使用。
+[MIT License](./License)
