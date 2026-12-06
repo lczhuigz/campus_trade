@@ -6,6 +6,9 @@
 #
 # 一、构建
 #   docker build -t campus-trade:1.0.0 .
+#   国内网络访问 Maven Central 容易握手失败，构建阶段默认走阿里云镜像；
+#   海外网络或私有仓库可覆盖：--build-arg MAVEN_MIRROR=<你的仓库地址>，
+#   传空值则使用官方 Central：--build-arg MAVEN_MIRROR=
 #
 # 二、准备数据库（只需一次，步骤见 docs/04-部署与测试.md §3）
 #   执行 sql/01_schema.sql，按需执行 sql/02_seed.sql
@@ -28,6 +31,24 @@
 # ------------------------------- 构建阶段 -------------------------------
 FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /build
+
+# 默认使用阿里云 Maven 镜像（见文件头）；MAVEN_MIRROR 为空时走官方 Central
+ARG MAVEN_MIRROR=https://maven.aliyun.com/repository/public
+RUN set -eux; \
+    if [ -n "$MAVEN_MIRROR" ]; then \
+        mkdir -p /root/.m2; \
+        printf '%s\n' \
+            '<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0">' \
+            '  <mirrors>' \
+            '    <mirror>' \
+            '      <id>docker-mirror</id>' \
+            '      <mirrorOf>*</mirrorOf>' \
+            "      <url>${MAVEN_MIRROR}</url>" \
+            '    </mirror>' \
+            '  </mirrors>' \
+            '</settings>' \
+            > /root/.m2/settings.xml; \
+    fi
 
 # 先只拷贝 pom.xml 解析依赖，源码改动时可以复用这一层缓存
 COPY pom.xml ./
