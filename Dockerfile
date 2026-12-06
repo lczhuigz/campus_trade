@@ -13,18 +13,20 @@
 # 二、准备数据库（只需一次，步骤见 docs/04-部署与测试.md §3）
 #   执行 sql/01_schema.sql，按需执行 sql/02_seed.sql
 #
-# 三、运行（Docker Desktop，MySQL 在宿主机）
-#   docker run -d --name campus-trade -p 8080:8080 \
-#     -e DB_URL="jdbc:mysql://host.docker.internal:3306/campus_trade?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true" \
-#     -e DB_USERNAME=root \
-#     -e DB_PASSWORD="你的MySQL密码" \
-#     -e APP_JWT_SECRET="至少32位的随机字符串" \
-#     -v campus-trade-uploads:/data/uploads \
-#     campus-trade:1.0.0
+# 三、运行（MySQL 在宿主机）
+#   1. 复制模板并填入真实密码 / JWT secret：
+#        cp docker.env.example docker.env
+#   2. 启动：
+#        docker run -d --name campus-trade -p 8080:8080 \
+#          --add-host=host.docker.internal:host-gateway \
+#          --env-file docker.env \
+#          -v campus-trade-uploads:/data/uploads \
+#          campus-trade:1.0.0
 #
 #   访问：http://localhost:8080/campus-trade/
-#   Linux 下 host.docker.internal 需要加 --add-host=host.docker.internal:host-gateway，
-#   或把 DB_URL 换成 MySQL 容器/服务的地址（如 jdbc:mysql://mysql:3306/...）。
+#   host.docker.internal 用于连宿主机 MySQL；Linux 下靠上面的 --add-host 生效，
+#   Docker Desktop 自带该域名。MySQL 在容器/Compose 网络时，把 DB_URL 改成
+#   jdbc:mysql://mysql:3306/... 并去掉 --add-host 即可。
 #   生产环境务必覆盖 DB_PASSWORD 与 APP_JWT_SECRET，并关闭演示相关配置。
 # =============================================================================
 

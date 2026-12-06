@@ -14,3 +14,6 @@ campus-trade-uploads/
 .chrome-*/
 tools/classes/
 .claude/
+
+# Docker 运行时配置（含数据库密码 / JWT secret，不要提交）
+docker.env
